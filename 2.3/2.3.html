@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SVG Drawing Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fbf9f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    button {
+      padding: 8px 16px;
+      margin-bottom: 10px;
+      background: #2fff7b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    svg {
+      border: 2px dashed #ccc;
+      border-radius: 12px;
+      width: 400px;
+      height: 300px;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <button onclick="undo()">Undo</button><br>
+
+  <svg id="canvas" onclick="drawCircle(event)"></svg>
+
+  <p>Circles drawn: <span id="count">0</span></p>
+</div>
+
+<script>
+  const svg = document.getElementById("canvas");
+  const countText = document.getElementById("count");
+  let circles = [];
+
+  function drawCircle(e) {
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+
+    const pos = pt.matrixTransform(svg.getScreenCTM().inverse());
+
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", pos.x);
+    c.setAttribute("cy", pos.y);
+    c.setAttribute("r", 6);
+    c.setAttribute("fill", "#2f74ff");
+
+    svg.appendChild(c);
+    circles.push(c);
+    countText.innerText = circles.length;
+  }
+
+  function undo() {
+    if (circles.length > 0) {
+      svg.removeChild(circles.pop());
+      countText.innerText = circles.length;
+    }
+  }
+</script>
+
+</body>
+</html>

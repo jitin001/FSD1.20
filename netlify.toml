@@ -1,0 +1,23 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/2.1"
+  to = "/2.1/2.1.html"
+  status = 200
+
+[[redirects]]
+  from = "/2.2"
+  to = "/2.2/2.2.html"
+  status = 200
+
+[[redirects]]
+  from = "/2.3"
+  to = "/2.3/2.3.html"
+  status = 200
+
+# Fallback for safety
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
